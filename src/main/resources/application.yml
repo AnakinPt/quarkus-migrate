@@ -1,0 +1,14 @@
+quarkus:
+  application:
+    name: pacma
+  container-image:
+    group: 12345645645.dkr.ecr.eu-central-1.amazonaws.com
+    name: myservice
+  log:
+    level: INFO
+  flyway:
+    migrate-at-start: true
+    baseline-on-migrate: true
+    baseline-at-start: true
+    baseline-description: Reset Baseline
+    baseline-version: 0.7.1

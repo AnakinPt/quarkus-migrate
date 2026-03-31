@@ -1,0 +1,37 @@
+resume: true
+stateFile: "build/.nyx-state.yml"
+preset: simple
+initialVersion: 0.0.0
+
+commitMessageConventions:
+  enabled:
+    - conventionalCommits
+
+releaseTypes:
+  publicationServices:
+    - atc
+  items:
+    internal:
+      identifiers:
+        - position: BUILD
+          qualifier: commit
+          value: "{{#short5}}{{releaseScope/finalCommit}}{{/short5}}"
+        - position: BUILD
+          qualifier: branch
+          value: "{{#sanitizeLower}}{{branch}}{{/sanitizeLower}}"
+    mainline:
+      gitPush: "true"
+      gitTag: "true"
+      gitTagMessage: ""
+      matchBranches: ^(master|main)$
+      matchWorkspaceStatus: CLEAN
+      publish: "true"
+
+git:
+  remotes:
+    origin:
+      authenticationMethod: USER_PASSWORD
+      user: "{{#environmentVariable}}GH_TOKEN{{/environmentVariable}}"
+      password: "{{#environmentVariable}}GH_TOKEN{{/environmentVariable}}"
+
+

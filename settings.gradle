@@ -1,0 +1,16 @@
+pluginManagement {
+    repositories {
+        mavenCentral()
+        gradlePluginPortal()
+        if (!(System.getenv("CI") ?: "false").toBoolean()) {
+            mavenLocal()
+        }
+    }
+    plugins {
+        id "${quarkusPluginId}" version "${quarkusPluginVersion}"
+    }
+}
+plugins {
+    id "com.mooltiverse.oss.nyx" version "${nyxVersion}"
+}
+rootProject.name = 'pacma-java'

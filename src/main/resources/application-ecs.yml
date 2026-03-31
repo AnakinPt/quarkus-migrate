@@ -1,0 +1,16 @@
+quarkus:
+  devservices:
+    enabled: false
+  datasource:
+    username: ${DB_USERNAME}
+    password: ${DB_PASSWORD}
+    jdbc:
+      url: ${PACMA_DB_URL}
+      driver: oracle.jdbc.driver.OracleDriver
+  log:
+    level: INFO
+    console:
+      json:
+        enabled: true
+        excluded-keys:
+          - thread

@@ -1,0 +1,44 @@
+quarkus:
+  http:
+    test-timeout: 5m
+    auth:
+      proactive: false
+  datasource:
+    devservices:
+      init-script-path: db/init-db.sql
+      username: pacma
+      password: pacma
+      show-logs: true
+  devservices:
+    timeout: 2m
+  log:
+    console:
+      json:
+        enabled: false
+    level: INFO
+  keycloak:
+    devservices:
+      image-name: quay.io/keycloak/keycloak:26.4.5
+      users:
+        jane.doe: s3cr3t
+        john.doe: s3cr3t
+      roles:
+        jane.doe: user,admin
+        john.doe: user
+  wiremock:
+    devservices:
+      enabled: true
+      files-mapping: src/main/resources/wiremock
+      port: 8089
+      reload: true
+  rest-client:
+    servicenow:
+      url: http://localhost:8089
+  transaction-manager:
+    default-transaction-timeout: 600
+  hibernate-orm:
+    schema-management:
+      strategy: none
+    log:
+      sql: true
+      bind-parameters: true
